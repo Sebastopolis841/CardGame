@@ -13,6 +13,16 @@ class Card:
         """
         return '{0} of {1}'.format(Card.RANKS[self.rank], Card.SUITS[self.suit])
 
+    def __cmp___(self, other):
+        # check suits:
+        if self.suit > other.suit: return 1
+        if self.suit < other.suit: return -1
+        # suits are the same so check the ranks:
+        if self.rank > other.rank: return 1
+        if self.rank < other.rank: return -1
+        # Same card, they tie
+        return 0
+
 if __name__ == '__main__':
     import doctest
     doctest.testmod()
