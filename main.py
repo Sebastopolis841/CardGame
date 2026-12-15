@@ -1,3 +1,5 @@
+import random
+
 # OBJECTS NEEDED:
 # - Card
 # - Deck
@@ -67,6 +69,12 @@ class Deck:
         for i in range(len(self.cards)):
             s += " " * i + str(self.cards[i]) + "\n"
         return s
+
+    def shuffle(self):
+        num_cards = len(self.cards)
+        for i in range(num_cards):
+            j = random.randrange(i, num_cards)
+            self.cards[i], self.cards[j] = self.cards[j], self.cards[i]
 
 new_deck = Deck()
 # print(new_deck)
