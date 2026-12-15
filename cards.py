@@ -23,6 +23,13 @@ class Card:
         # Same card, they tie
         return 0
 
+class Deck:
+    def __init__(self):
+        self.cards = []
+        for suit in range(4):
+            for rank in range(1,14):
+                self.cards.append(Card(suit, rank))
+
 if __name__ == '__main__':
     import doctest
     doctest.testmod()
