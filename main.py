@@ -122,7 +122,11 @@ class Hand(Deck):
             s = s + " contains\n"
         return s + Deck.__str__(self)
 
-
+# new class that takes care of common fetures of all games, like creating the deck and shuffling
+class CardGame:
+    def __init__(self):
+        self.deck = Deck()
+        self.deck.shuffle()
 
 new_deck = Deck()
 # print(new_deck)
