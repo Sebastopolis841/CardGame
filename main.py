@@ -93,6 +93,17 @@ class Deck:
     def is_empty(self):
         return (len(self.cards) == 0)
 
+# hand is a child of Deck
+class Hand(Deck):
+    def __init__(self, name=""):
+       self.cards = []
+       self.name = name
+
+    # adds a new card to the list of cards (in the hand)
+    def add(self,card):
+        self.cards.append(card)
+
+
 new_deck = Deck()
 # print(new_deck)
 new_deck.print_deck()
