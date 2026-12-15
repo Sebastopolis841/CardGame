@@ -65,12 +65,20 @@ class Deck:
             hand.add(card) # Add the card to the hand
 
 class Hand(Deck):
-    def __init__(self, name="":
+    def __init__(self, name=""):
         self.cards = []
         self.name = name
 
     def add(self, card):
         self.cards.append(card)
+
+    def __str__(self):
+        s = "Hand " + self.name
+        if self.is_empty():
+            s = s + " is empty\n"
+        else:
+            s = s + " contains\n"
+        return s + Deck.__str__(self)
 
 if __name__ == '__main__':
     import doctest
