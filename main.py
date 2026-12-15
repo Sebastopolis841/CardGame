@@ -93,6 +93,16 @@ class Deck:
     def is_empty(self):
         return (len(self.cards) == 0)
 
+    # main dealing function
+    def deal(self, hands, num_cards=999):
+        num_hands = len(hands)
+        for i in range(num_cards):
+            if self.is_empty(): break   # break if out of cards
+            card = self.pop()           # take the top card
+            hand = hands[i % num_hands] # whose turn is next?
+            hand.add(card)              # add the card to the hand
+
+
 # hand is a child of Deck
 class Hand(Deck):
     def __init__(self, name=""):
