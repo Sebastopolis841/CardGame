@@ -128,6 +128,79 @@ class CardGame:
         self.deck = Deck()
         self.deck.shuffle()
 
+# the following is code for old maid, the game we selected is not old maid
+# steps 8.14 on in the example
+
+# inherits from Hand and provides an additional method called remove_matches:
+class OldMaidHand(Hand):
+    def remove_matches(self):
+        count = 0
+        original_cards = self.cards[:]
+        for card in original_cards:
+            match = Card(3 - card.suit, card.rank)
+            if match in self.cards:
+                self.cards.remove(card)
+                self.cards.remove(match)
+                print("Hand {0}: {1} matches {2}".format(self.name, card, match))
+                count = count + 1
+        return count
+
+#  new OldMaidGame object contains a new shuffled deck:
+class OldMaidGame(CardGame):
+    def play(self, names):
+        # remove Queen of Clubs
+        self.deck.remove(Card(0,12))
+
+        # make a hand for each player
+        self.hands = []
+        for name in names:
+            self.hands.append(OldMaidHand(name))
+
+        # deal the cards
+        self.deck.deal(self.hands)
+        print("---------- Cards have been dealt")
+        self.printHands()
+
+        # remove initial matches
+        matches = self.removeAllMatches()
+        print("---------- Matches discarded, play begins")
+        self.printHands()
+
+        # play until all 50 cards are matched
+        turn = 0
+        numHands = len(self.hands)
+        while matches < 25:
+            matches = matches + self.playOneTurn(turn)
+            turn = (turn + 1) % numHands
+
+        print("---------- Game is Over")
+        self.printHands()
+
+        def remove_all_matches(self):
+            count = 0
+            for hand in self.hands:
+                count = count + hand.remove_matches()
+            return count
+
+        def play_one_turn(self, i):
+            if self.hands[i].is_empty():
+                return 0
+            neighbor = self.find_neighbor(i)
+            pickedCard = self.hands[neighbor].popCard()
+            self.hands[i].add(pickedCard)
+            print("Hand", self.hands[i].name, "picked", pickedCard)
+            count = self.hands[i].remove_matches()
+            self.hands[i].shuffle()
+            return count
+
+        def find_neighbor(self, i):
+            numHands = len(self.hands)
+            for next in range(1,numHands):
+                neighbor = (i + next) % numHands
+                if not self.hands[neighbor].is_empty():
+                    return neighbor
+
+
 new_deck = Deck()
 # print(new_deck)
 new_deck.print_deck()
