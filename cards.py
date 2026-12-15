@@ -56,6 +56,14 @@ class Deck:
     def is_empty(self):
         return (len(self.cards) == 0)
 
+    def deal(self, hands, num_cards=999):
+        num_hands = len(hands)
+        for i in range(num_cards):
+            if self.is_empty(): break # Stop if there are no cards
+            card = self.pop() # Take the top card
+            hand = hands[i % num_hands] # Who is going next
+            hand.add(card) # Add the card to the hand
+
 class Hand(Deck):
     def __init__(self, name="":
         self.cards = []
