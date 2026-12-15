@@ -80,6 +80,11 @@ class Hand(Deck):
             s = s + " contains\n"
         return s + Deck.__str__(self)
 
+class CardGame:
+    def __init__(self):
+        self.deck = Deck()
+        self.deck.shuffle()
+
 if __name__ == '__main__':
     import doctest
     doctest.testmod()
