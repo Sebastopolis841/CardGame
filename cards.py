@@ -56,6 +56,9 @@ class Deck:
     def is_empty(self):
         return (len(self.cards) == 0)
 
+class Hand(Deck):
+    pass
+
 if __name__ == '__main__':
     import doctest
     doctest.testmod()
