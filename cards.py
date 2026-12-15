@@ -57,7 +57,12 @@ class Deck:
         return (len(self.cards) == 0)
 
 class Hand(Deck):
-    pass
+    def __init__(self, name="":
+        self.cards = []
+        self.name = name
+
+    def add(self, card):
+        self.cards.append(card)
 
 if __name__ == '__main__':
     import doctest
