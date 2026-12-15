@@ -52,4 +52,24 @@ class Deck:
             for rank in range(1, 14):
                 self.cards.append(Card(suit, rank))
 
-# 0 is the suit so i need to make a function that finds the suit string from the number
+    # prints the deck in a clear, one per line, way
+    # new_deck = Deck()
+    # new_deck.print_deck()
+    def print_deck(self):
+        for card in self.cards:
+            print(card)
+
+    # prints the deck in a fancy cascade, one per line
+    # new_deck = Deck()
+    # print(new_deck)
+    def __str__(self):
+        s = ""
+        for i in range(len(self.cards)):
+            s += " " * i + str(self.cards[i]) + "\n"
+        return s
+
+new_deck = Deck()
+# print(new_deck)
+new_deck.print_deck()
+
+
