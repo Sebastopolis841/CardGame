@@ -29,6 +29,10 @@ class Deck:
         for suit in range(4):
             for rank in range(1,14):
                 self.cards.append(Card(suit, rank))
+    
+    def print_deck(self):
+        for card in self.cards:
+            print(card)
 
 if __name__ == '__main__':
     import doctest
