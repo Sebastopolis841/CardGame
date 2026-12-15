@@ -36,6 +36,26 @@ class Deck:
             s += " " * i + str(self.cards[i]) + "\n"
         return s
 
+    def shuffle(self):
+        import random
+        num_cards = len(self.cards)
+        for i in range(num_cards):
+            j = random.randrange(i, num_cards)
+            self.cards[i], self.cards[j] = self.cards[j], self.cards[i]
+
+    def remove(self, card)
+        if card in self.cards:
+            self.cards.remove(card)
+            return True
+        else:
+            return False
+    
+    def pop(self):
+        return self.cards.pop()
+
+    def is_empty(self):
+        return (len(self.cards) == 0)
+
 if __name__ == '__main__':
     import doctest
     doctest.testmod()
