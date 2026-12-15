@@ -16,4 +16,12 @@
 
 # black or red (red is odd, black is even )
 # Value 
-#
+
+# Card class definition 
+class Card:
+    def __init__(self, suit=0, rank=0):
+        self.suit = suit
+        self.rank = rank
+
+# example, creates a three of clubs
+three_of_clubs = Card(0, 3)
