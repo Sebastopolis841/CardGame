@@ -113,9 +113,33 @@ class Hand(Deck):
     def add(self,card):
         self.cards.append(card)
 
+    # New str methoid overrides the one inherited from deck 
+    def __str__(self):
+        s = "Hand " + self.name
+        if self.is_empty():
+            s = s + " is empty\n"
+        else:
+            s = s + " contains\n"
+        return s + Deck.__str__(self)
+
+
 
 new_deck = Deck()
 # print(new_deck)
 new_deck.print_deck()
 
+# To print the contents of a hand, we can take advantage of the printDeck and __str__ methods inherited from Deck. 
+# Printing hand example: 
 
+# >>> deck.shuffle()
+# >>> deck = Deck()
+# >>> hand = Hand("frank")
+# >>> deck.deal([hand], 5)
+# >>> print(hand)
+# Hand frank contains
+# 2 of Spades
+#  3 of Spades
+#   4 of Spades
+#    Ace of Hearts
+#     9 of Clubs
+# 
