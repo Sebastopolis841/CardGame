@@ -70,11 +70,28 @@ class Deck:
             s += " " * i + str(self.cards[i]) + "\n"
         return s
 
+    # shuffles the deck
     def shuffle(self):
         num_cards = len(self.cards)
         for i in range(num_cards):
             j = random.randrange(i, num_cards)
             self.cards[i], self.cards[j] = self.cards[j], self.cards[i]
+
+    # removes a card from the deck and forgets about it 
+    def remove(self, card):
+        if card in self.cards:
+            self.cards.remove(card)
+            return True
+        else:
+            return False
+
+    # uses the pop fucntion to remove and return a card from the deck, this will be used for dealing
+    def pop(self):
+        return self.cards.pop()
+
+    # Fuction to see if the deck is empty/ no more cards left
+    def is_empty(self):
+        return (len(self.cards) == 0)
 
 new_deck = Deck()
 # print(new_deck)
