@@ -17,7 +17,7 @@
 # black or red (red is odd, black is even )
 # Value 
 
-# card class definition/ doctest
+# card object definition 
 class Card:
     SUITS = ('Clubs', 'Diamonds', 'Hearts', 'Spades')
     RANKS = ('narf', 'Ace', '2', '3', '4', '5', '6', '7',
@@ -43,6 +43,13 @@ class Card:
         # ranks are the same... it's a tie
         return 0
 
-
+# Deck object, poulates the deck useing a nested loop
+# the body is executed fifty-two (thirteen times four) times, the amount of cards in a standard deck
+class Deck:
+    def __init__(self):
+        self.cards = []
+        for suit in range(4):
+            for rank in range(1, 14):
+                self.cards.append(Card(suit, rank))
 
 # 0 is the suit so i need to make a function that finds the suit string from the number
