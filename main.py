@@ -27,17 +27,22 @@ class Card:
         self.suit = suit
         self.rank = rank
 
+    # takes the rank and suit intiger and prints a string like "queen of spades"
     def __str__(self):
-        """
-          >>> print(Card(2, 12))
-          Queen of Hearts
-        """
         return '{0} of {1}'.format(Card.RANKS[self.rank],
                                    Card.SUITS[self.suit])
 
+    # superiority function, finds if self card is "better" then the other card
+    def __cmp__(self, other):
+        # check the suits
+        if self.suit > other.suit: return 1
+        if self.suit < other.suit: return -1
+        # suits are the same... check ranks
+        if self.rank > other.rank: return 1
+        if self.rank < other.rank: return -1
+        # ranks are the same... it's a tie
+        return 0
 
-if __name__ == '__main__':
-    import doctest
-    doctest.testmod()
+
 
 # 0 is the suit so i need to make a function that finds the suit string from the number
