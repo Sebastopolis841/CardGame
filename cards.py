@@ -1,3 +1,5 @@
+from time import sleep
+
 class Card:
     SUITS = ('Clubs', 'Diamonds', 'Hearts', 'Spades')
     RANKS = ('narf', 'Ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King')
@@ -43,7 +45,7 @@ class Deck:
             j = random.randrange(i, num_cards)
             self.cards[i], self.cards[j] = self.cards[j], self.cards[i]
 
-    def remove(self, card)
+    def remove(self, card):
         if card in self.cards:
             self.cards.remove(card)
             return True
@@ -93,10 +95,70 @@ class OldMaidHand(Hand):
             match = Card(3 - card.suit, card.rank)
             if match in self.cards:
                 self.cards.remove(card)
-                self,cards.remove(match)
-                print("hand {0}: {1} matches {2}".format(self.name, card, match))
-                count += 1
+                self.cards.remove(match)
+                print("Hand {0}: {1} matches {2}".format(self.name, card, match))
+                count = count + 1
         return count
+
+class OldMaidGame(CardGame):
+    def play(self, names):
+        # Remove Queen of Clubs
+        self.deck.remove(Card(0,12))
+
+        # Make hands
+        self.hands = []
+        for name in names:
+            self.hands.append(OldMaidHand(name))
+
+        # Deal Cards
+        self.deck.deal(self.hands)
+        print("---------- Cards have been dealt")
+        self.printHands()
+
+        # Remove initial matches
+        matches = self.remove_all_matches()
+        print("---------- Matches discarded, play begins")
+        self.printHands()
+
+        # play until add 50 cards are matches
+        turn = 0
+        numHands = len(self.hands)
+        while matches < 25:
+            matches = matches + self.play_one_turn(turn)
+            turn = (turn + 1) % numHands
+            print(matches)
+            sleep(2)
+
+        print("---------- Game is Over")
+        self.printHands()
+    
+    def remove_all_matches(self):
+        count = 0
+        for hand in self.hands:
+            count += hand.remove_matches()
+        return count
+    
+    def play_one_turn(self, i):
+        if self.hands[i].is_empty():
+            return 0
+        neighbor = self.find_neighbor(i)
+        pickedCard = self.hands[neighbor].pop()
+        self.hands[i].add(pickedCard)
+        print("Hand", self.hands[i].name, "picked", pickedCard)
+        count = self.hands[i].remove_matches()
+        self.hands[i].shuffle()
+        return count
+
+    def find_neighbor(self, i):
+        numHands = len(self.hands)
+        for next in range(1, numHands):
+            neighbor = (i + next) % numHands
+            if not self.hands[neighbor].is_empty():
+                return neighbor
+
+    def printHands(self):
+        for hand in self.hands:
+            print(hand, '\n')
 
 if __name__ == '__main__':
     import doctest
